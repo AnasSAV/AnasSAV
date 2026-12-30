@@ -104,11 +104,11 @@ export class Card {
     this.add(`<g transform="translate(${x} ${y}) scale(${n(size / 48)})" fill="url(#mark)"><path d="M19.6 2.4L22.4 10.8L7.3 36.9H0ZM17.6 24.4L21.8 31.6H13.4ZM17.9 16.7H24.9L37.9 44.7H30.9ZM28 28.6H36L39 34.6H31ZM28.9 16.7H35.1L47.9 44.7H41.7Z"/></g>`);
   }
   toString() {
-    const { w, h, radius: r } = this;
+    const { w, h, radius: r, margin: [ml, mr, mb] = [0, 0, 0] } = this;
     const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
     const glows = this.glow.map(([x, y, rx, ry, col, o], i) =>
       `<radialGradient id="gl${i}"><stop stop-color="${col}" stop-opacity="${o}"/><stop offset=".5" stop-color="${col}" stop-opacity="${n(o * 0.32)}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`).join("");
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img"><title>${esc(this.title)}</title>`
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-ml} 0 ${w + ml + mr} ${h + mb}" width="${w + ml + mr}" height="${h + mb}" role="img"><title>${esc(this.title)}</title>`
       + (this.css ? `<style>${this.css}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>` : "")
       + `<defs><linearGradient id="accent" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="${C.cream}"/><stop offset=".45" stop-color="${C.peach}"/><stop offset="1" stop-color="${C.apricot}"/></linearGradient>`
       + `<linearGradient id="mark" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop stop-color="${C.cream}"/><stop offset=".55" stop-color="${C.peach}"/><stop offset="1" stop-color="${C.apricot}"/></linearGradient>`

@@ -17,21 +17,13 @@ Every encoder is scored on [**SLSB**](https://github.com/EchoVerge-Labs/SLSB-ben
 
 ## Selected work
 
-<a href="https://github.com/AnasSAV/mirrorly"><picture><source media="(max-width: 640px)" srcset="assets/mirrorly-mobile.svg"><img src="assets/mirrorly.svg" width="100%" alt="Mirrorly: your iPhone in a window on Windows, over USB or Wi-Fi, with about 1 ms added on the PC. Built with Rust and Direct3D 11."></picture></a>
+<a href="https://github.com/AnasSAV/mirrorly"><picture><source media="(max-width: 640px)" width="640" srcset="assets/mirrorly-mobile.svg"><img src="assets/mirrorly.svg" width="50%" alt="Mirrorly: your iPhone in a window on Windows, over USB or Wi-Fi, with about 1 ms added on the PC. Built with Rust and Direct3D 11."></picture></a><a href="https://github.com/AnasSAV/ECHO"><picture><source media="(max-width: 640px)" width="640" srcset="assets/echo-mobile.svg"><img src="assets/echo.svg" width="50%" alt="ECHO: see why a speech model answers the way it does, with saliency, attention and embeddings on one time axis. Built with PyTorch and React."></picture></a>
 
-<a href="https://github.com/AnasSAV/ECHO"><picture><source media="(max-width: 640px)" srcset="assets/echo-mobile.svg"><img src="assets/echo.svg" width="100%" alt="ECHO: see why a speech model answers the way it does, with saliency, attention and embeddings on one time axis. Built with PyTorch and React."></picture></a>
-
-<a href="https://github.com/AnasSAV/Canvasly"><picture><source media="(max-width: 640px)" srcset="assets/canvasly-mobile.svg"><img src="assets/canvasly.svg" width="100%" alt="Canvasly: a real-time collaborative whiteboard where offline edits merge without conflicts. Built with TypeScript and Cloudflare Workers."></picture></a>
-
-<a href="https://github.com/AnasSAV/Hearthwork"><picture><source media="(max-width: 640px)" srcset="assets/hearthwork-mobile.svg"><img src="assets/hearthwork.svg" width="100%" alt="Hearthwork: a cozy multiplayer pixel town where verified focus time earns coins for decorating your home. Built with TypeScript, Phaser and Supabase."></picture></a>
+<a href="https://github.com/AnasSAV/Canvasly"><picture><source media="(max-width: 640px)" width="640" srcset="assets/canvasly-mobile.svg"><img src="assets/canvasly.svg" width="50%" alt="Canvasly: a real-time collaborative whiteboard where offline edits merge without conflicts. Built with TypeScript and Cloudflare Workers."></picture></a><a href="https://github.com/AnasSAV/Hearthwork"><picture><source media="(max-width: 640px)" width="640" srcset="assets/hearthwork-mobile.svg"><img src="assets/hearthwork.svg" width="50%" alt="Hearthwork: a cozy multiplayer pixel town where verified focus time earns coins for decorating your home. Built with TypeScript, Phaser and Supabase."></picture></a>
 
 **Try them live:** [ECHO](https://echo.anas-hussaindeen.com) · [Canvasly](https://canvasly.anas-hussaindeen.com) · [Hearthwork](https://hearthwork.anas-hussaindeen.com) · [Download Mirrorly](https://github.com/AnasSAV/mirrorly/releases/latest)
 
 **Also built:** [Research QA LLM](https://github.com/AnasSAV/Intellihack_Mirai_3), Qwen 2.5 3B fine-tuned with QLoRA to run offline · [Quest Learn](https://questlearn.vercel.app), a learning platform for teachers · [RPAL compiler](https://github.com/AnasSAV/rpal-compiler), in Python
-
-## Experience
-
-<picture><source media="(max-width: 640px)" srcset="assets/experience-mobile.svg"><img src="assets/experience.svg" width="100%" alt="Teaching Assistant for CS3501 at the University of Moratuwa, 2026 to now. Software Engineer at CML Insight, November 2025 to July 2026. Associate Software Engineer at RoboticGen, May 2025 to August 2026. 2nd in the national CyberSprint CTF, 5th in MoraXtreme 2024, 198th worldwide in IEEEXtreme 2024."></picture>
 
 ## Toolkit
 

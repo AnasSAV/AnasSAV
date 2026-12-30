@@ -119,56 +119,20 @@ const PROJECTS = [
   { id: "canvasly", title: "Canvasly", text: "A real-time collaborative whiteboard where offline edits merge without conflicts, hosted entirely on a free plan.", tags: [["TypeScript", "typescript"], ["Cloudflare", "cloudflare"], "CRDT"] },
   { id: "hearthwork", title: "Hearthwork", text: "A cozy multiplayer pixel town where verified focus time earns coins for decorating your home.", tags: [["TypeScript", "typescript"], "Phaser", ["Supabase", "supabase"]] },
 ];
-for (const p of PROJECTS) both(p.id, (small) => {
-  const W = small ? 400 : 880, H = small ? 390 : 188, x = small ? 24 : 36;
-  const c = new Card(W, H, { title: `${p.title}: ${p.text}`, grid: false, glow: [[small ? 200 : 700, small ? 100 : 95, small ? 230 : 260, 150, C.apricot, 0.13]] });
-  c.add(`<g transform="translate(${small ? 50 : 552} ${small ? 10 : 5})">`);
+// Two cards share a row at 50% width each, so the gutter is baked into the image as a transparent inner margin.
+PROJECTS.forEach((p, i) => {
+  const c = new Card(400, 390, { title: `${p.title}: ${p.text}`, grid: false, glow: [[200, 100, 230, 150, C.apricot, 0.13]] });
+  c.add(`<g transform="translate(50 10)">`);
   visuals[p.id](c);
   c.add(`</g>`);
-  const y = small ? 232 : 58;
-  const w = c.text(p.title, x, y, { f: "b", size: 27, track: -0.6 });
-  c.arrow(x + w + 13, y - 14, 11);
-  c.para(p.text, x, y + 30, small ? 352 : 470, { size: 16, fill: C.muted, lh: 1.45 });
-  c.chips(p.tags, x, small ? 338 : 134, small ? 352 : 480, { h: 28, size: 13 });
-  return c;
-});
-
-/* ------------------------------------------------------------ Experience */
-const ROLES = [
-  { when: "2026 to now", title: "Teaching Assistant, CS3501", at: "University of Moratuwa", text: "Guiding student teams through data science projects, from scoping the problem to an evaluation they can defend." },
-  { when: "Nov 2025 to Jul 2026", title: "Software Engineer", at: "CML Insight", text: "Dagster pipelines over U.S. labour and education data, the analytics services on top, and LLM-written insight reports. Joined as an intern." },
-  { when: "May 2025 to Aug 2026", title: "Associate Software Engineer", at: "RoboticGen", text: "Obo Tutor, a retrieval-augmented tutor on AWS Bedrock; Nexus, the academy’s platform; and live fleet tracking. Joined as a full-stack developer." },
-];
-const WINS = [["2nd", "CyberSprint CTF", "national"], ["5th", "MoraXtreme 2024", "Univ. of Moratuwa"], ["198th", "IEEEXtreme 2024", "worldwide"]];
-both("experience", (small) => {
-  const W = small ? 400 : 880, x = small ? 24 : 36, bx = small ? 50 : 250, bw = W - bx - x, size = small ? 15.5 : 16;
-  const rows = [];
-  let y = small ? 50 : 54;
-  for (const r of ROLES) { rows.push(y); y += (small ? 74 : 54) + wrap(r.text, "r", size, bw).length * size * 1.45 + 14; }
-  const wy = y - 14, H = Math.round(small ? wy + 224 : wy + 112);
-  const c = new Card(W, H, { title: "Experience and results", glow: [[W * 0.85, 60, 330, 210, C.apricot, 0.1]] });
-  const lx = bx - 25;
-  c.add(`<path d="M${lx} ${rows[0]}V${rows[2]}" stroke="#3a332a" stroke-width="1.500"/>`);
-  ROLES.forEach((r, i) => {
-    const ry = rows[i];
-    c.add(`<circle cx="${lx}" cy="${ry - 5}" r="6" fill="${i ? C.bg : C.peach}" stroke="${i ? C.apricot : C.peach}" stroke-width="2"/>`);
-    let ty = ry;
-    if (small) { c.text(r.when, bx, ry, { size: 14, fill: C.muted }); ty += 25; }
-    else c.text(r.when, x, ry, { size: 14.5, fill: C.muted });
-    const w = c.text(r.title, bx, ty, { f: "s", size: 18 });
-    if (small) { ty += 22; c.text(r.at, bx, ty, { f: "m", size: 15.5, fill: C.peach }); }
-    else c.text(r.at, bx + w + 12, ty, { f: "m", size: 16, fill: C.peach });
-    c.para(r.text, bx, ty + 27, bw, { size, fill: C.muted, lh: 1.45 });
-  });
-  c.add(`<path d="M${x} ${n(wy)}H${W - x}" stroke="${C.line}"/>`);
-  WINS.forEach(([place, event, note], i) => {
-    const px = small ? x : x + i * 275, py = small ? wy + 48 + i * 60 : wy + 62;
-    const w = small ? 92 : width(place, "x", 32) + 16;
-    c.accent(place, px, py, { f: "x", size: 32, track: -0.8 });
-    c.text(event, px + w, py - 13, { f: "s", size: 15.5 });
-    c.text(note, px + w, py + 6, { size: 14, fill: C.muted });
-  });
-  return c;
+  const w = c.text(p.title, 24, 232, { f: "b", size: 27, track: -0.6 });
+  c.arrow(24 + w + 13, 218, 11);
+  c.para(p.text, 24, 262, 352, { size: 16, fill: C.muted, lh: 1.45 });
+  c.chips(p.tags, 24, 338, 352, { h: 28, size: 13 });
+  c.margin = [0, 0, i % 2 ? 0 : 14]; // stacked on phones: gap below the first of each pair
+  save(`${p.id}-mobile`, c);
+  c.margin = i % 2 ? [8, 0, 0] : [0, 8, 0];
+  save(p.id, c);
 });
 
 /* --------------------------------------------------------------- Toolkit */
